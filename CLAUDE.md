@@ -123,3 +123,29 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 - **状態管理:** 外部ライブラリ不使用。React hooks + localStorage のみ。
 - **ドキュメント:** `docs/` に日本語で格納。構成は `docs/README.md` 参照。`docs/standards.md` の命名規則に従うこと。
 - **画像生成:** 設計の総論は `docs/design.md`、アセット別は `docs/design/*.md`。プロンプトは `scripts/prompts/` 配下の JSON で一元管理。
+
+## ドキュメント体制（SoT）
+
+1つの情報は1か所だけに書く。ほかの場所からは、ファイル名で指す
+
+| 情報 | 持つ場所 |
+|---|---|
+| コアバリュー、世界観 | [docs/concept.md](docs/concept.md) |
+| 何を作るか（機能、画面） | [docs/spec.md](docs/spec.md) |
+| アセットの設計（総論） | [docs/design.md](docs/design.md) |
+| アセットごとの設計 | `docs/design/`（一覧は docs/README.md） |
+| デプロイ、ドメイン取得の手順 | [docs/deploy.md](docs/deploy.md) |
+| SEO の設計 | [docs/seo.md](docs/seo.md) |
+| 命名規則 | [docs/standards.md](docs/standards.md) |
+| セキュリティ対策 | [docs/security.md](docs/security.md) |
+| デモ動画、スクリーンショットの生成手順 | [docs/launch/assets.md](docs/launch/assets.md) |
+| コマンド、構成、守る決まり | この CLAUDE.md |
+| docs/ の文書の一覧 | [docs/README.md](docs/README.md) |
+
+## 仕様の扱い
+
+- `docs/spec.md` が入口。詳細は、spec.md と [docs/README.md](docs/README.md) からリンクで進む
+- 実装の前に、その機能に関わる docs/ のファイルを読む
+- 画面に出す固定文は、仕様の文を一字一句そのまま使う
+- コードが仕様と食い違っていたら、コードを仕様に合わせる
+- 仕様を変えるときは、変える前に案をユーザーに見せる。同意を得たら、docs/ を先に直してからコードを直す
