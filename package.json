@@ -7,7 +7,10 @@
     "build": "next build",
     "lint": "next lint",
     "cf:preview": "bash scripts/preview.sh",
-    "cf:deploy": "bash scripts/deploy.sh"
+    "cf:deploy": "bash scripts/deploy.sh",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run -s typecheck",
+    "check:e2e": "node scripts/check-e2e.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.46.0",
