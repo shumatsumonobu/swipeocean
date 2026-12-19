@@ -126,6 +126,7 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 
 - 見た目の決定は `.design/declaration.md`（色・書体・余白・角丸・テーマ数の宣言。置き場はスキルの既定）。まだ無いので、次に画面を触るとき `/design-discipline-init` を1回実行して作る（宣言は subject から導かれ、コードの既存値がある場所は宣言の definition sites に書かれる）。以後のセッションはそれを読んで作る
 - 画面ができたら `/design-discipline-inspect` で修正箇所の一覧（repair list）を出し、`/design-discipline-fix` で修正する
+- init・inspect・fix は、effort を medium にして実行する（xhigh でも、画面全体の直しは同じ物が挙がった）
 - スキルの定義は `.claude/skills/design-discipline/`（コマンドは init / review / inspect / fix の4つ）。同じフォルダの `frontend-design` は配色・書体の判断層で、無いと design-discipline が動かないので消さない
 - ボタンと入力の欄は、最初の画面から `src/components/` の共通の部品にして使う。画面に、ボタンの様式と `<input>` を直接書かない。字のリンク、閉じる印、ヘッダー、ロゴも同じ（画面ごとに書くと、あとで全部の画面を直す事になる）
 
@@ -142,6 +143,11 @@ When building, restyling, auditing, or reviewing a screen, follow the design-dis
 - **ログ:** `console.log` / `console.error` 等のメッセージはすべて英語で書く（Cloudflare ダッシュボードでの文字化け防止、他ライブラリのログとの統一）。
 - **状態管理:** 外部ライブラリ不使用。React hooks + localStorage のみ。
 - **ドキュメント:** `docs/` に日本語で格納。構成は `docs/README.md` 参照。`docs/standards.md` の命名規則に従うこと。
+- **絵文字禁止**（ソースコード・ドキュメント・シェルスクリプト）。ログ表示は `[INFO]` / `[WARN]` / `[ERROR]` 等のテキストラベルで代替
+- **判定記号も禁止**（`◎ ○ ● △ ▲ × ✕ ✖ ✗ ✔ ✓ ★ ☆ ⭐`）
+  - 表で優劣・可否を示すときは語で書く（`あり / なし`）。列に並ぶ語は全文字が違うものを選ぶ（`対応 / 非対応` は共通文字が多く見分けにくい）
+  - 段階評価は `N/5` のように分母を書く
+  - 対象外: 掛け算の `×`、矢印、em dash、注釈の `※`、罫線
 - **画像生成:** 設計の総論は `docs/design.md`、アセット別は `docs/design/*.md`。プロンプトは `scripts/prompts/` 配下の JSON で一元管理。
 
 ## 仮の物
