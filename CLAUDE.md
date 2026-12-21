@@ -8,14 +8,14 @@
 npm run dev         # 開発サーバー起動 (node_modules自動判定付き、HMR付き)
 npm run build       # Next.js ビルド（cf:deploy/preview が内部で使用）
 npm run lint        # ESLint
-npm run check       # 型の検査（tsc --noEmit）。コードを変えたら、終える前に実行する
+npm run check       # 型の検査（tsc --noEmit）+ テスト（vitest）。コードを変えたら、終える前に実行する
 npm run check:e2e   # 開発サーバーを起動し、画面を Chrome で開いて確かめる（scripts/check-e2e.mjs）。画面を変えたあとと、デプロイの前に実行する
 npm run cf:preview  # Workers 用ビルド → ローカル起動（WSL経由、一発実行）
 npm run cf:deploy   # Workers 用ビルド → Cloudflare にデプロイ（WSL経由、一発実行）
 ```
 
 - コードに変更があるまま Claude が作業を終えようとすると、Stop フック（`.claude/settings.json` → `scripts/check-stop.mjs`）が `npm run check` を実行し、失敗したら結果を差し戻す。差し戻されたら直してから終える。直さないと決めた時は、理由を報告する
-- 画面を足したら、`scripts/check-e2e.mjs` の `PAGES` にパスを足す
+- テストは、テストするファイルの隣に `{名前}.test.ts` で置く。画面を足したら、`scripts/check-e2e.mjs` の `PAGES` にパスを足す
 - `npm run check` に lint は入れていない。`npm run lint`（`next lint`）は、今の Next.js に無いコマンドで失敗するため。lint を ESLint の直接の実行に直したら、`check` に `npm run -s lint` を足す
 
 テストフレームワークは未導入。
