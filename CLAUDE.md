@@ -122,7 +122,7 @@ URLに `?dev=1` を付与すると有効化。結果ページにタイプ切替�
 
 ## デザイン
 
-When building, restyling, auditing, or reviewing a screen, follow the design-discipline skill, and speak to me in Japanese, in です・ます form.
+When building, restyling, auditing, or reviewing a screen, follow the design-discipline skill, and speak to me in Japanese, in the casual form (タメ口), not the polite form (です・ます). This applies to every kind of work in this repository, including the skill's fixed questions.
 
 - 見た目の決定は `.design/declaration.md`（色・書体・余白・角丸・テーマ数の宣言。置き場はスキルの既定）。まだ無いので、次に画面を触るとき `/design-discipline-init` を1回実行して作る（宣言は subject から導かれ、コードの既存値がある場所は宣言の definition sites に書かれる）。以後のセッションはそれを読んで作る
 - 画面ができたら `/design-discipline-inspect` で修正箇所の一覧（repair list）を出し、`/design-discipline-fix` で修正する
